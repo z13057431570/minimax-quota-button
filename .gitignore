@@ -1,0 +1,39 @@
+# ── Backups (local snapshot before edits / before git init) ────────────
+*.bak
+*.bak-*
+README.md.*.bak
+package.json.*.bak
+
+# ── Node ────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+
+# ── Build artifacts that may be regenerated ──────────────────────
+# (We DO commit lib/ for minimax-quota-button so DSH can import
+# without a build step. If you change host-source.js / client-source.js,
+# remember to regenerate lib/host.js / lib/client.js manually.)
+
+# ── OS / editor ──────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Env / secrets (in case anyone adds a token later) ────────────
+.env
+.env.local
+.env.*.local

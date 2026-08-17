@@ -1,0 +1,10 @@
+# Patch file consumed by `dsh.bundle.patch` in package.json.
+# When a profile lists `minimax-quota-button` in `dsh.profile.bundles`,
+# this row is inserted so the DSH Loader loads `lib/host.js` as the
+# host plugin (registers `/api/minimax/quota`).
+#
+# The client side is loaded separately by `@deepseek-ai/dsh-client-runtime`
+# (see package.json `dsh.client.inject`), which scans `exports["./client"]`.
+- insert:
+    - id: minimax-quota-button-host
+      name: minimax-quota-button

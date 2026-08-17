@@ -1,0 +1,38 @@
+{
+  "name": "minimax-quota-button",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Chat-input 额度 button + popover showing MiniMax quota usage. DSH bundle with HTTP endpoint + client module.",
+  "type": "module",
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/host.js",
+    "lib/client.js",
+    "cordis.yml",
+    "host-source.js",
+    "client-source.js",
+    "README.md"
+  ],
+  "scripts": {
+    "install-plugin": "dsh plugin --profile demo add .",
+    "uninstall-plugin": "dsh plugin --profile demo remove minimax-quota-button",
+    "dump-config": "dsh --profile demo --dump-config"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.yml"
+    }
+  },
+  "license": "MIT"
+}
